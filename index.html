@@ -1564,6 +1564,114 @@
     }
 
     /* =========================================================
+       14-2. 체험단 이용 안내 (접기/펼치기 아코디언)
+       ========================================================= */
+    .guide-band { padding: 0 0 76px; }
+    .guide-accordion {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color .2s ease;
+    }
+    .guide-accordion[open] { border-color: #C9D3CA; }
+    .guide-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 26px 32px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .guide-summary::-webkit-details-marker { display: none; }
+    .guide-summary-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .guide-eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .guide-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+      transition: color .2s ease;
+    }
+    .guide-title-sub { color: var(--muted); font-size: 0.86em; font-weight: 700; letter-spacing: -0.02em; }
+    .guide-summary:hover .guide-title { color: var(--green); }
+    .guide-toggle {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      flex: none;
+      transition: transform .25s ease, background-color .2s ease, color .2s ease;
+    }
+    .guide-accordion[open] .guide-toggle { background: var(--green); color: #fff; transform: rotate(180deg); }
+    .guide-body { padding: 26px 32px 30px; border-top: 1px solid var(--border); }
+    .guide-block + .guide-block { margin-top: 26px; padding-top: 24px; border-top: 1px dashed var(--border); }
+    .guide-block-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+    .guide-mark { font-size: 17px; line-height: 1; }
+    .guide-list {
+      column-count: 2;
+      column-gap: 30px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .guide-list li {
+      position: relative;
+      padding-left: 15px;
+      margin: 0 0 10px;
+      break-inside: avoid;
+      color: var(--muted);
+      font-size: 14.2px;
+      line-height: 1.72;
+      letter-spacing: -0.005em;
+    }
+    .guide-list li:last-child { margin-bottom: 0; }
+    .guide-list li::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: 0.75em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: .55;
+    }
+    .guide-list strong { color: var(--ink); font-weight: 700; }
+    .guide-footnote {
+      margin: 24px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* =========================================================
        15. 반응형
        ========================================================= */
     @media (max-width: 1024px) {
@@ -1611,6 +1719,7 @@
       .branch-grid { grid-template-columns: 1fr; }
       .calc-card { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
+      .guide-list { column-count: 1; }
     }
     @media (max-width: 640px) {
       .container { width: min(calc(100% - 32px), var(--container)); }
@@ -1655,6 +1764,12 @@
       .campaign-status { margin-left: 0; }
       .campaign-facts { grid-template-columns: 1fr; gap: 10px; }
       .campaign-actions .btn { flex: 1 1 auto; }
+      .guide-band { padding: 0 0 56px; }
+      .guide-summary { padding: 20px 18px; gap: 12px; }
+      .guide-toggle { width: 32px; height: 32px; }
+      .guide-body { padding: 20px 18px 24px; }
+      .guide-block-title { font-size: 15.2px; }
+      .guide-list li { font-size: 13.6px; }
     }
     @media (max-width: 360px) {
       .hero-actions .btn { width: 100%; }
@@ -2327,6 +2442,51 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         체험단 이용 안내 (접기/펼치기 아코디언)
+         ===================================================== -->
+    <section class="guide-band" id="guide" aria-labelledby="guideTitle">
+      <div class="container">
+        <details class="guide-accordion">
+          <summary class="guide-summary">
+            <div class="guide-summary-text">
+              <span class="guide-eyebrow">GUIDE</span>
+              <h2 class="guide-title" id="guideTitle">체험단 이용 안내 <span class="guide-title-sub">(유의사항)</span></h2>
+            </div>
+            <span class="guide-toggle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="guide-body">
+            <div class="guide-block">
+              <h3 class="guide-block-title"><span class="guide-mark" aria-hidden="true">①</span>블로거 참여 유의사항</h3>
+              <ul class="guide-list">
+                <li><strong>예약·방문</strong> 선정 안내 후 최소 1일 전 사전 예약 후 방문 (타인 양도·대리 방문 금지)</li>
+                <li><strong>동반 인원</strong> 안내된 인원 기준 외 추가 방문·자리 요구 금지 (사전 문의 시 가능)</li>
+                <li><strong>지각·노쇼</strong> 예약 시간 15분 이상 지각 시 자동 취소 가능, 당일 취소·무단 불참(노쇼) 시 향후 천아뷰 체험단 참여 제한</li>
+                <li><strong>결제 범위</strong> 안내된 체험권 금액 초과분 및 별도 표기 항목은 현장 본인 결제</li>
+                <li><strong>중복 금지</strong> 같은 가게의 타 플랫폼 체험단과 동시·중복 방문 불가</li>
+                <li><strong>리뷰 기한·표기</strong> 체험 기간 내 방문 및 방문 후 7일 이내 발행 · 공정위 경제적 이해관계 문구 명시 · 네이버 지도 첨부 · 지정 키워드 반영</li>
+                <li><strong>직접 촬영·초상권</strong> 타인 사진·AI 이미지 도용 금지 · 다른 손님이나 직원 얼굴 노출 시 모자이크 처리</li>
+                <li><strong>수정 요청 기준</strong> 오타·지도 누락·잘못된 메뉴/영업시간 표기만 수정 요청 가능 (솔직한 맛·분위기 평가는 자유 보장)</li>
+                <li><strong>게시 유지</strong> 발행된 리뷰는 6개월 이상 전체 공개 유지 (임의 비공개·삭제 시 체험 상당액 반환 또는 참여 제한)</li>
+                <li><strong>활용 동의</strong> 작성된 후기·사진은 가게 및 천아뷰 홍보·포트폴리오 사례로 소개될 수 있음</li>
+              </ul>
+            </div>
+            <div class="guide-block">
+              <h3 class="guide-block-title"><span class="guide-mark" aria-hidden="true">②</span>사장님 안내 사항</h3>
+              <ul class="guide-list">
+                <li><strong>개인정보 보호</strong> 예약 확인용 블로거 연락처·닉네임은 체험 종료 후 파기 (타 목적 사용·재연락 금지)</li>
+                <li><strong>변경·휴무</strong> 모집 오픈 후 제공 내역·방문 시간 변경, 임시 휴무·재료 소진 시 천아뷰와 사전 협의해 체험 기간 연장 또는 일정 재조정</li>
+                <li><strong>추가 주문</strong> 블로거가 제공 범위 외 추가 주문 시 현장 직접 결제 안내</li>
+              </ul>
+            </div>
+            <p class="guide-footnote">※ 본 이용 안내는 천아뷰 캠페인 운영을 위한 기본 가이드이며, 필요에 따라 수시로 보완됩니다.</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
