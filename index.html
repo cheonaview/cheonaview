@@ -1148,6 +1148,68 @@
     }
     .campaign-map-links a:hover { color: #fff; }
 
+    /* 채널·유형 배지 & D-day */
+    .campaign-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .c-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .c-badge-blog {
+      background: #2F7A57;
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    .c-badge-insta {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%);
+      color: #fff;
+    }
+    .c-badge-type {
+      background: rgba(247, 245, 240, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(247, 245, 240, 0.35);
+    }
+    .c-badge-dday {
+      margin-left: auto;
+      background: rgba(231, 181, 99, 0.16);
+      color: #F4D9A8;
+      border: 1px solid rgba(231, 181, 99, 0.45);
+    }
+    .c-badge-dday.is-closed {
+      background: rgba(247, 245, 240, 0.08);
+      color: rgba(247, 245, 240, 0.62);
+      border-color: rgba(247, 245, 240, 0.25);
+    }
+    .campaign-status.is-closed .dot {
+      background: rgba(247, 245, 240, 0.45);
+      box-shadow: none;
+    }
+    .btn.is-disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+    .contact-cta {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
     /* =========================================================
        11. FAQ 아코디언
        ========================================================= */
@@ -1868,7 +1930,7 @@
          ===================================================== -->
     <section class="branch" aria-label="역할별 바로가기">
       <div class="container branch-grid">
-        <a class="branch-card" href="#contact" aria-label="사장님이신가요? 우리 가게 홍보 시작하기 — 의뢰 문의로 이동">
+        <a class="branch-card" href="https://docs.google.com/forms/d/e/1FAIpQLSexqSpMSIsDZSqNhXA2oyIK4K6_BQY2nafGCoPX5kCdE7wFyQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="사장님이신가요? 천아뷰 사장님 체험단 문의서 작성하기 — 새 창으로 이동">
           <div class="branch-top">
             <p class="branch-eyebrow">FOR BUSINESS</p>
             <span class="branch-icon" aria-hidden="true">
@@ -1881,9 +1943,9 @@
             </span>
           </div>
           <h2 class="branch-title">사장님이신가요?</h2>
-          <p class="branch-desc">천안·아산 동네 블로거와 우리 가게를 딱 맞게 연결해 드려요. 1:1 채팅으로 가게 상황에 맞는 맞춤 안내를 받아 보세요.</p>
+          <p class="branch-desc">천안·아산 동네 블로거와 우리 가게를 딱 맞게 연결해 드려요. 체험단 문의서를 남겨 주시면 가게 상황에 맞는 맞춤 안내를 드려요.</p>
           <span class="branch-link">우리 가게 홍보 시작하기 <span aria-hidden="true">↗</span></span>
-          <p class="branch-hint">1:1 상담 · 의뢰 문의로 이동</p>
+          <p class="branch-hint">체험단 문의서 작성 · 카톡 1:1 상담</p>
         </a>
 
         <a class="branch-card" href="#campaign" aria-label="블로거이신가요? 새로운 체험 만나기 — 현재 모집 중 캠페인으로 이동">
@@ -1925,10 +1987,17 @@
           <div class="campaign-body">
             <div class="campaign-top">
               <p class="campaign-kicker">천아뷰 1호 캠페인 · 숯불구이</p>
-              <span class="campaign-status"><span class="dot" aria-hidden="true"></span>모집 중</span>
+              <span class="campaign-status" id="campaignStatus"><span class="dot" aria-hidden="true"></span><span id="campaignStatusLabel">모집 중</span></span>
             </div>
             <h3 class="campaign-name">두손고기</h3>
             <p class="campaign-tagline">숯불구이 제주 흑돼지 · 국내산 암돼지</p>
+
+            <div class="campaign-badges" aria-label="채널·유형 배지">
+              <span class="c-badge c-badge-blog">blog</span>
+              <span class="c-badge c-badge-insta">인스타</span>
+              <span class="c-badge c-badge-type">방문형</span>
+              <span class="c-badge c-badge-dday" id="campaignDday">모집 마감까지 D-9</span>
+            </div>
 
             <blockquote class="campaign-quote">
               <p>“어려서부터 사찰요리 전수했어요. 그래서 제가 드리는 밑반찬 다른 업소하고 달라요.”</p>
@@ -1960,12 +2029,17 @@
                 <span class="fact-label">모집 인원</span>
                 <strong class="fact-value">선착순 소수 모집 (조기 마감 가능)</strong>
               </li>
+              <li>
+                <span class="fact-label">리뷰 채널</span>
+                <strong class="fact-value">블로그/인스타 리뷰</strong>
+              </li>
             </ul>
 
             <p class="campaign-note">최소 1일 전 예약 후 방문해 주세요. 제공 금액을 초과하는 주문은 본인 결제예요.</p>
 
             <div class="campaign-actions">
-              <a class="btn btn-light" href="https://open.kakao.com/o/s7QjyQ3i" target="_blank" rel="noopener">신청하기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-light" id="campaignApplyBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf2QtM1DVdPQyocK71hOhXSb4-gziSnb5NZa1b2TepvvnuE0Q/viewform" target="_blank" rel="noopener noreferrer">신청하기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost-light" href="https://open.kakao.com/o/s7QjyQ3i" target="_blank" rel="noopener noreferrer">카톡 문의</a>
               <a class="btn btn-ghost-light" href="https://m.place.naver.com/restaurant/1782135798/home" target="_blank" rel="noopener">가게 정보 보기</a>
             </div>
             <p class="campaign-map-links">
@@ -2322,7 +2396,7 @@
         <div class="section-head">
           <p class="section-eyebrow">CONTACT</p>
           <h2 class="section-title" id="contactTitle">지금 바로 문의해 보세요</h2>
-          <p class="section-sub">의뢰 내용을 간단히 정리해 복사한 뒤, 인스타그램 DM이나 카카오톡 오픈채팅에 붙여넣어 주세요.</p>
+          <p class="section-sub">체험단 문의서를 작성하시거나, 아래 의뢰 문구를 복사해 인스타그램 DM·카카오톡 오픈채팅으로 보내 주세요.</p>
         </div>
 
         <div class="contact-grid">
@@ -2395,6 +2469,7 @@
 
           <!-- 연락 채널 -->
           <div>
+            <a class="btn btn-primary contact-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSexqSpMSIsDZSqNhXA2oyIK4K6_BQY2nafGCoPX5kCdE7wFyQ/viewform" target="_blank" rel="noopener noreferrer">사장님 체험단 문의하기 <span class="arrow" aria-hidden="true">→</span></a>
             <div class="channel-list">
               <a class="channel-card" data-link="instagram" href="https://www.instagram.com/cookkim2021/" target="_blank" rel="noopener noreferrer">
                 <span class="channel-icon" aria-hidden="true">
@@ -2427,8 +2502,8 @@
                   </svg>
                 </span>
                 <span class="channel-text">
-                  <span class="channel-name">카카오톡 오픈채팅 문의</span>
-                  <span class="channel-sub">오픈채팅방 준비 중 · 클릭하면 안내를 보여드려요</span>
+                  <span class="channel-name">카톡 1:1 오픈채팅 문의</span>
+                  <span class="channel-sub">오픈채팅 '천아뷰' 바로 연결</span>
                 </span>
                 <span class="channel-arrow" aria-hidden="true">↗</span>
               </button>
@@ -2437,8 +2512,8 @@
             <div class="blogger-banner">
               <p class="blogger-eyebrow">FOR BLOGGERS</p>
               <h3 class="blogger-title">블로거이신가요?</h3>
-              <p class="blogger-desc">천안·아산에서 활동 중인 블로거라면 채널과 활동 지역을 보내 주세요. 가게와 잘 맞는 캠페인을 안내해 드려요.</p>
-              <button class="btn btn-primary" type="button" data-open-modal="bloggerModal">블로거 참여 신청 <span class="arrow" aria-hidden="true">→</span></button>
+              <p class="blogger-desc">천안·아산에서 블로그/인스타 리뷰를 쓰시는 블로거라면 신청서를 남겨 주세요. 가게와 잘 맞는 캠페인을 안내해 드려요.</p>
+              <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf2QtM1DVdPQyocK71hOhXSb4-gziSnb5NZa1b2TepvvnuE0Q/viewform" target="_blank" rel="noopener noreferrer">블로거 참여 신청 <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -2595,6 +2670,37 @@
       /* ---------- 연락처 링크 반영 ---------- */
       $$('[data-link="instagram"]').forEach((el) => { el.href = CONTACT_CONFIG.instagramUrl; });
       $$('[data-link="threads"]').forEach((el) => { el.href = CONTACT_CONFIG.threadsUrl; });
+
+      /* ---------- 캠페인 모집 마감 D-day (2027-01-09 23:59:59 KST) ---------- */
+      (function updateCampaignDeadline() {
+        const dday = $('#campaignDday');
+        const status = $('#campaignStatus');
+        const statusLabel = $('#campaignStatusLabel');
+        const applyBtn = $('#campaignApplyBtn');
+        if (!dday) return;
+        const now = new Date();
+        const deadline = new Date('2027-01-09T23:59:59+09:00');
+        if (now.getTime() > deadline.getTime()) {
+          dday.textContent = '모집 마감';
+          dday.classList.add('is-closed');
+          if (status) status.classList.add('is-closed');
+          if (statusLabel) statusLabel.textContent = '모집 마감';
+          if (applyBtn) {
+            applyBtn.removeAttribute('href');
+            applyBtn.removeAttribute('target');
+            applyBtn.removeAttribute('rel');
+            applyBtn.setAttribute('aria-disabled', 'true');
+            applyBtn.setAttribute('tabindex', '-1');
+            applyBtn.classList.add('is-disabled');
+          }
+          return;
+        }
+        const keyFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+        const today = new Date(keyFmt.format(now) + 'T00:00:00+09:00');
+        const endDay = new Date('2027-01-09T00:00:00+09:00');
+        const days = Math.round((endDay - today) / 86400000);
+        dday.textContent = days <= 0 ? '모집 마감까지 D-DAY' : '모집 마감까지 D-' + days;
+      })();
 
       /* ---------- 모바일 네비게이션 ---------- */
       const navToggle = $('#navToggle');
